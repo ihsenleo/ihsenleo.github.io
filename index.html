@@ -809,6 +809,113 @@ footer .container .link-container .navigation ul li a {
   }
 }
 
+/* ===== CV modal ===== */
+#cv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+#cv-modal.open {
+  display: flex;
+  animation: cv-fade 0.25s ease;
+}
+
+@keyframes cv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cv-modal.open { animation: none; }
+}
+
+#cv-modal .cv-panel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 32px;
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+#cv-modal .cv-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: -32px;
+  margin: -32px -32px 0;
+  padding: 16px 32px;
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#cv-modal .cv-bar a,
+#cv-modal .cv-bar button {
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 8px 14px;
+  text-decoration: none;
+  transition: 0.3s linear;
+}
+
+#cv-modal .cv-bar a:hover,
+#cv-modal .cv-bar button:hover,
+#cv-modal .cv-bar a:focus-visible,
+#cv-modal .cv-bar button:focus-visible {
+  background: #fff;
+  color: #000;
+  outline: none;
+}
+
+#cv-modal h2 { font-size: 2.2rem; font-weight: bold; }
+#cv-modal h3 { font-size: 1.4rem; font-weight: bold; margin-bottom: 8px; }
+#cv-modal h4 { font-size: 1.1rem; font-weight: 600; }
+#cv-modal p, #cv-modal li { font-size: 1.05rem; line-height: 1.55; }
+#cv-modal ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+#cv-modal .cv-muted { opacity: 0.75; }
+#cv-modal a.cv-link { color: #fff; }
+
+#cv-modal .cv-section {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#cv-modal .cv-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+#cv-modal .cv-item { margin-bottom: 12px; }
+
+@media screen and (max-width: 768px) {
+  #cv-modal { padding: 12px; }
+  #cv-modal .cv-panel { padding: 20px; max-height: 92vh; }
+  #cv-modal .cv-bar { top: -20px; margin: -20px -20px 0; padding: 12px 20px; }
+  #cv-modal .cv-two { grid-template-columns: 1fr; }
+  #cv-modal h2 { font-size: 1.8rem; }
+}
 </style>
     <title>Ihsene Houari</title>
   </head>
@@ -828,6 +935,7 @@ footer .container .link-container .navigation ul li a {
       </nav>
 
       <div class="extra-nav">
+        <button type="button" data-open-cv id="cv-open">View CV</button>
         <button>Get In Touch</button>
       </div>
 
@@ -893,9 +1001,10 @@ footer .container .link-container .navigation ul li a {
         <ul>
           <li><a class="nav-link" href="#home">Home</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#skilll">Skilll</a></li>
+          <li><a class="nav-link" href="#skill">Skill</a></li>
           <li><a class="nav-link" href="#project">Project</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li><a class="nav-link" href="#cv" data-open-cv>CV</a></li>
         </ul>
       </div>
     </header>
@@ -1170,6 +1279,85 @@ footer .container .link-container .navigation ul li a {
       </div>
     </footer>
 
+    <!-- CV modal -->
+    <div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-title" aria-hidden="true">
+      <div class="cv-panel">
+        <div class="cv-bar">
+          <a id="cv-download" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9UaW1lcy1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9UaW1lcy1Sb21hbiAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvVGltZXMtSXRhbGljIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GNCAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9paHNlbmxlbykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxNjIuODQyOCA3MDEuNTQzMyAyNDQuMjMyOCA3MTMuNTQzMyBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNyAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL2loc2VuZS1ob3VhcmktMDc3N2E2MzA4KQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDMwMi4xNzI4IDcwMS41NDMzIDQ3MC4yMTI4IDcxMy41NDMzIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Bbm5vdHMgWyA2IDAgUiA3IDAgUiBdIC9Db250ZW50cyAxMiAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxMSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKOSAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDExIDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0F1dGhvciAoSWhzZW5lIEhvdWFyaSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIwNTIxMzUxMiswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIwNTIxMzUxMiswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoQ1YgLSBJaHNlbmUgSG91YXJpKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgOCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE4MjIKPj4Kc3RyZWFtCkdhdWBUOWlLZTsmQUBaY3FRYSxIUTRUTTRRYzNacUBmZSs+T0JDalVcO11OOFNsakUjZEttJk5mNUhgMiVsa0slNVI6ckRBWlY8YUldcEJARklSZjcwMmZKUi5EWWZsOjxqLlckSzMhOmEpaUZENVguQy1JUkkzZWg4JkJnPzBbKDJdO0ZvSDJYXEsnLUxuKSQiQ1RxOSUzLEdIOThWczxPTjBrOS1KPWMrK1xeOGQiWnVmW2ZNaWU0JVBdIUlgbEkkQDNaIkUsY0chVyVqZzxxYElnPXBrI2xmUzxTTWZXWShPWVdBYjNfKyJnK2h1LmUmOnEoSi1QWyRgN05SOWM+PV00cDtXby9eSEA2R1k7MEJIWnFPT2NtWDJhW14nWFtEW2gjS0UqPmdxRWc6UVxeSGk1aVFfal8yOEBDWDswRlJUOSphKF9pb0ZhT19eZzA+WHElNjEiLStiQDhmZ0pMbU9FZ0BYVS0qL0xfIj9fVDJgZCcyQihudFQrRTREYW9LPG5nPjN0VmRiXmgnQmZQKSxLPCZWamlAb3A9WiZWTSovTzg5VzV0Sjc7X0khUUVgQzZFI08pKFV0dEQsTDByVUJwTzw4JitjbGlNRS0tPSN1XzdpODYjU1s1ZyNmTSwocCktQj1NQm5ybSNjb0kmP25fa1BZZEVJNWhgaEMzbDJQMS9yblpgYj9lNEtlQSVYLzZPVEFhOElNYFI3UE9tQF5UNlM1QC9XXlxMInNzMDU7TzZAKEczZzFCYVdhI2tuJyFLYUNPIlNmKUw1YDBgMm85QjZTc2EsMEc/aSNrZ2VDSm06N0RTYWRsVGU9SkJTM0RvWigyQCQ1MjI8T29cSSJXIl5jZTBQSl1NR05FZ2E/Ki0pb0lRWFMrIUEqVEcrXl1UNFolcFIsWXVoJHBYJEtIKTJlM0xsZEw1VDdqRj1RIz88TzZaTWxPJTM+cTY0L19nSVEsVVktODlicV4uNGY4NGtUKWQ1dENjaC0uJjReVWw5SyhqVCcsQzE0dV0zbiFDcWQ/SzpzPG1zKFUxW0lbcTI6dD1CNjxOaHMwNjE1YTNhYSw9U29vMVooaT1nWFZHJlAtaGE8LFlzRjA4TkYtZSE/dDEnYVM+WkpCXVQnKC1mVjhWXmJYLiVdOzAxTFI5U08zJSpiZ1dnaiNZOj9ccVdJdClnWkBxdCJRSykxKUBxI0t1UkNNRiorazRxQi5nITpLL1A+PmUiJGNTY2E9TllAczZbRTY7NypwM1pfKGdMRkl1NHRDP20lN2htNF8/I3FMKUInUnBEJTsidS46ZGtoTkQmRmdIa1QxWU84MDMzVlhUUUMoKUphUipHRUxrOWs0QW5UZVgxbTg4YFFHdDJWWXE4Yl0xY0FPVGlXTyhrJmxyc1lYIiYjaEppNyIkcjo8U1pINDosOG4hbFgiQzs3bm8xNmxoVzpvJWpZKldsUW5PPG4zPGxrMiRPVUdHWUpjPnNfRE5tLz5RN11VaVg5UjprT2MsMnNAV0QuPjlUPmxwYU1AUDUoT0Y9XGJESmBqLkBSazhZdFchKTcrRyxxS1AuO3VZVkAsJilmVWZXY1dYbT5WL01QKihVPlNPPmohPFptcykkKnFfW1hSNl1OKEJRbmRUZiVYIS0+T0wtPV5UTWFhOVg+JSNhY0BlNl1nO0klJS9jMERFNHFRYkVqXCoqTSYyP3M4R2psNGNfcUJHOixCY0ohJlJHblRrYCYlOUh0KWhkJ11pZiwlKEtLJF4ncl9nRkY6IWMsVlJUTE9AUmIuTVxfIlgtQmIwWU5dRmdqZFQ9cFFhKXQpVTlrKTJMXEFbU0clbWtGSGxTP3VbX1UpXydJTWp1O2Y3R3A4Q1hEYzpqblQ7aVhxK1dCSFhMLV1rLTJbOiVQdD8iaVViKChRMGJUUUVFSyppYk1Bbi9iJmUiJE0jVEIsJUMmTFcoS01NWTo/byhmSzM/S2Rcc0ZALmBRKG0lJS87NV5OM2RfKC00SE9INGkwdS5EV3A+WnI6YXAwRy42MytxbSVbbGFaSiVhNWpiXm1QI2oyMmdadDxiazU3Klk1S28vUkUzQGwjOCNMRio8Ri9bX1VHMkZTPExQQidsNHUtRmM8NyxXLTwhU29dXig6JDRgKFNGRzBvYUJBUTgsdV5fOj1sVlktQkdQPUs2VlQuSD1XK1g2UFROLGdmbGQ0JlZZYjF1Uyg2cy02TmAsQmJpNE5HUVhINCJqZk0tJyxvTm1dUC4pYitncjlMT0gnPF4yTT1mR05ScEs8OVtYPmVecGlRK0NuNF0jUV43IS1SWzkyVzNtXSdgNS1uQGdtTSVXdCtwU1tOIS07OlRNWWI8MFlObmBfMERmJ2hvLilrOyg9Y1JUO1lOaWxLREYyL0QtMEw9PjRabmFrY0oyJnVRKk88MD5sfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAwMjI5IDAwMDAwIG4gCjAwMDAwMDAzMzcgMDAwMDAgbiAKMDAwMDAwMDQ0NiAwMDAwMCBuIAowMDAwMDAwNTU2IDAwMDAwIG4gCjAwMDAwMDA3MzUgMDAwMDAgbiAKMDAwMDAwMDkzOCAwMDAwMCBuIAowMDAwMDAxMTY3IDAwMDAwIG4gCjAwMDAwMDEyMzYgMDAwMDAgbiAKMDAwMDAwMTUyMiAwMDAwMCBuIAowMDAwMDAxNTgyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDY3YTc2MGNlZmNmYWMyYjgxODM4OTFlNWYxMGJiOGEwPjw2N2E3NjBjZWZjZmFjMmI4MTgzODkxZTVmMTBiYjhhMD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gMTAgMCBSCi9Sb290IDkgMCBSCi9TaXplIDEzCj4+CnN0YXJ0eHJlZgozNDk2CiUlRU9GCg==" download="CV_Houari_Ihsene_EN.pdf">Download PDF</a>
+          <button type="button" id="cv-close">Close</button>
+        </div>
+
+        <div>
+          <h2 id="cv-title">Ihsene Houari</h2>
+          <p>Computer Science student, 4th year, classic engineering cycle, Artificial Intelligence specialization</p>
+          <p class="cv-muted">Seeking an internship in data science / machine learning</p>
+          <p class="cv-muted">
+            ihsenhouari345@gmail.com · Tlemcen, Algeria ·
+            <a class="cv-link" href="https://github.com/ihsenleo" target="_blank" rel="noopener">GitHub</a> ·
+            <a class="cv-link" href="https://linkedin.com/in/ihsene-houari-0777a6308" target="_blank" rel="noopener">LinkedIn</a>
+          </p>
+        </div>
+
+        <div class="cv-section">
+          <h3>Education</h3>
+          <h4>Engineering Degree in Computer Science (classic 5-year system)</h4>
+          <p>4th year, Artificial Intelligence specialization</p>
+          <p class="cv-muted">Abou Bekr Belkaid University, Tlemcen · 2022 – 2027 (ongoing)</p>
+        </div>
+
+        <div class="cv-section">
+          <h3>Projects</h3>
+          <div class="cv-two">
+            <div class="cv-item">
+              <h4>Image Classification with CNN</h4>
+              <p>Handwritten digit recognition, 97% accuracy</p>
+              <p class="cv-muted">Python, TensorFlow</p>
+            </div>
+            <div class="cv-item">
+              <h4>Educational Chatbot</h4>
+              <p>Question-answering assistant for students</p>
+              <p class="cv-muted">Python, NLP, Flask</p>
+            </div>
+            <div class="cv-item">
+              <h4>House Price Prediction</h4>
+              <p>Regression and data analysis</p>
+              <p class="cv-muted">Pandas, Scikit-learn</p>
+            </div>
+            <div class="cv-item">
+              <h4>Library Management Web App</h4>
+              <p class="cv-muted">HTML, CSS, JavaScript, MySQL</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h3>Technical skills</h3>
+          <ul>
+            <li><strong>Languages:</strong> Python, Java, C, SQL, JavaScript</li>
+            <li><strong>AI / Data:</strong> Machine Learning, Deep Learning, NLP, Pandas, NumPy, Scikit-learn, TensorFlow</li>
+            <li><strong>Tools:</strong> Git/GitHub, Jupyter Notebook, Google Colab, VS Code, Linux</li>
+          </ul>
+        </div>
+
+        <div class="cv-section cv-two">
+          <div>
+            <h3>Languages</h3>
+            <ul>
+              <li>Arabic: native</li>
+              <li>French: fluent</li>
+              <li>English: intermediate (technical documentation)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Soft skills</h3>
+            <p>Analytical thinking, teamwork, autonomy, curiosity</p>
+            <h3 style="margin-top:16px">Interests</h3>
+            <p>AI technology watch, programming competitions, reading</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
 // Elements
 const menu = document.getElementById("menu");
@@ -1214,7 +1402,7 @@ if (showWorkBtn) {
 }
 
 // "Get In Touch" button -> open an email to Ihsene
-const getInTouchBtn = document.querySelector("header .extra-nav button");
+const getInTouchBtn = document.querySelector("header .extra-nav button:not([data-open-cv])");
 if (getInTouchBtn) {
   getInTouchBtn.addEventListener("click", () => {
     window.location.href =
@@ -1259,6 +1447,41 @@ if (bgVideo) {
   );
 }
 
+
+// ---- CV modal ----
+const cvModal = document.getElementById("cv-modal");
+const cvCloseBtn = document.getElementById("cv-close");
+let cvLastFocus = null;
+
+function openCv() {
+  cvLastFocus = document.activeElement;
+  cvModal.classList.add("open");
+  cvModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  cvCloseBtn.focus();
+}
+
+function closeCv() {
+  cvModal.classList.remove("open");
+  cvModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "auto";
+  if (cvLastFocus) cvLastFocus.focus();
+}
+
+document.querySelectorAll("[data-open-cv]").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    openCv();
+  });
+});
+
+cvCloseBtn.addEventListener("click", closeCv);
+cvModal.addEventListener("click", (e) => {
+  if (e.target === cvModal) closeCv();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && cvModal.classList.contains("open")) closeCv();
+});
 </script>
     <!-- Box Icon -->
     <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
